@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #222;
+    background: linear-gradient(120deg, #0f172a, #1e3a8a);
+    overflow-x: hidden;
+}
+
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bg span {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.15);
+    animation: float 20s linear infinite;
+    border-radius: 50%;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0);
+    }
+    100% {
+        transform: translateY(-10vh) scale(1);
+    }
+}
+
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+header h1 {
+    font-size: 60px;
+    letter-spacing: 2px;
+}
+
+.typing {
+    font-size: 17px;
+    margin-top: 12px;
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(40) forwards, blink 0.8s infinite;
+}
+
+@keyframes typing {
+    to { width: 360px; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+section {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.8s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #93c5fd;
+    margin-bottom: 15px;
+    border-left: 5px solid #93c5fd;
+    padding-left: 12px;
+}
+
+p, li {
+    color: #f8fafc;
+    line-height: 1.6;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 40px;
+    }
+    .typing {
+        font-size: 16px;
+        width: 280px;
+    }
+    section {
+        margin: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <span style="left:10%; animation-duration:18s;"></span>
+    <span style="left:30%; animation-duration:22s;"></span>
+    <span style="left:50%; animation-duration:16s;"></span>
+    <span style="left:70%; animation-duration:25s;"></span>
+    <span style="left:90%; animation-duration:20s;"></span>
+</div>
+
+<header>
+    <h1>Abhay Raj</h1>
+    <div class="typing">College Student | Aspiring Software Developer</div>
+</header>
+
+<section>
+    <h2>About Me</h2>
+    <p>
+        I am a motivated college student passionate about technology and software development.
+        I love building projects, learning new skills, and exploring modern web technologies
+        to become a professional developer.
+    </p>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <p><strong>Rungta International Skills University (RISU)</strong></p>
+    <p>Bachelor of Technology (B.Tech)</p>
+    <p>2025 – 2029</p>
+</section>
+
+<section>
+    <h2>Technical Skills</h2>
+    <ul>
+        <li>HTML & CSS</li>
+        <li>JavaScript (Basic)</li>
+        <li>C, C++, Java</li>
+    </ul>
+</section>
+<section>
+    <h2>Certificates</h2>
+    <ul>
+    <li>Web Development Fundamentals- 
+        <a href="https://www.coursera.org/account/accomplishments/verify/8NMGRJVRZNN9" target="_blank">Certificate</a>
+        </li>
+    <li>Programming in C-
+        <a href="https://www.coursera.org/account/accomplishments/verify/PL8R7O95S9XE" target="_blank">Certificate</a>
+    </li>    
+    </ul>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <ul>
+        <li>Personal Portfolio Website</li>
+        <li>Student Management System</li>
+        <li>Simple Calculator - <a href="calculator.html" target="_blank">View Project</a></li>
+        <li>Stone Paper Scissors Game - <a href="stonepaper.html" target="_blank">View Project</a></li>
+        <li>Tic Tac Toe Game - <a href="tictactoe.html" target="_blank">View Project</a></li>
+    </ul>
+</section>
+
+<section>
+    <h2>Contact</h2>
+    <p>Email: abhayraj0304@gmail.com</p>
+    <p>Phone: +91 6203013422</p>
+    <p>
+        LinkedIn:
+        <a href="https://www.linkedin.com/in/abhay-raj-782986383" target="_blank">
+            linkedin.com/in/abhay-raj
+        </a>
+    </p>
+</section>
+
+<footer>
+    © 2025 Abhay Raj | RISU
+</footer>
+
+<script>
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
